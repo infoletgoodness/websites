@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let Goodness | لنجعل الخير — منصة تبرع آمنة</title>
+
+  <!-- SEO -->
+  <meta name="description" content="منصة Let Goodness الخيرية — تبرع للأسر المتعففة، الأيتام، المرضى والمياه النظيفة بشفافية وسرعة." />
+  <meta name="keywords" content="تبرع, صدقة, زكاة, جمعية خيرية, كفالة يتيم, إغاثة" />
+  <meta name="theme-color" content="#007AFF" />
+  <meta property="og:title" content="Let Goodness | لنجعل الخير" />
+  <meta property="og:description" content="لنجعل الخير عادة يومية تصنع الفارق" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Let Goodness" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"NGO","name":"Let Goodness","alternateName":"لنجعل الخير","email":"info.letgoodness@gmail.com","telephone":"+972595652477"}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- PWA Manifest مدمج -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Let%20Goodness%22%2C%22short_name%22%3A%22Goodness%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2F2F7%22%2C%22theme_color%22%3A%22%23007AFF%22%7D" />
+
+  <!-- jsPDF + QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Tajawal','-apple-system','BlinkMacSystemFont','SF Pro Display','sans-serif'] },
+          colors: {
+            ios: {
+              bg:'#F2F2F7', card:'#FFFFFF', darkBg:'#000000', darkCard:'#1C1C1E',
+              darkElevated:'#2C2C2E', blue:'#007AFF', green:'#34C759', orange:'#FF9500',
+              pink:'#FF2D55', purple:'#5856D6', indigo:'#AF52DE', teal:'#5AC8FA', gray:'#8E8E93',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *{ -webkit-tap-highlight-color:transparent; scroll-behavior:smooth; }
+    body{ font-family:'Tajawal',-apple-system,BlinkMacSystemFont,sans-serif; background:#F2F2F7; color:#1C1C1E; transition:background-color .35s,color .35s; }
+    .dark body{ background:#000; color:#F2F2F7; }
+    .ios-glass{ background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); }
+    .dark .ios-glass{ background:rgba(28,28,30,.78); }
+    .ios-press{ transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .16s; }
+    .ios-press:active{ transform:scale(.96); opacity:.88; }
+    .ios-squircle{ border-radius:22.5%; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+    .sheet-backdrop{ transition:opacity .28s ease; }
+    .sheet-panel{ transition:transform .36s cubic-bezier(.32,.72,0,1); }
+    .no-scrollbar::-webkit-scrollbar{ display:none; }
+    .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+    .ios-input{ width:100%; padding:.75rem 1rem; border-radius:1rem; background:rgba(0,0,0,.04); color:#1C1C1E; font-weight:600; font-size:.95rem; border:none; outline:none; transition:box-shadow .2s,background .2s; }
+    .ios-input::placeholder{ color:#8E8E93; font-weight:400; }
+    .ios-input:focus{ box-shadow:0 0 0 2px #007AFF; }
+    .dark .ios-input{ background:rgba(255,255,255,.08); color:#F2F2F7; }
+    .progress-fill{ transition:width 1.2s cubic-bezier(.2,.8,.2,1); }
+    .wa-float{ position:fixed; bottom:6.5rem; left:1rem; z-index:45; }
+    @media (min-width:768px){ .wa-float{ bottom:1.5rem; } }
+    .tab-active{ background:#007AFF; color:#fff; }
+    .countdown-box{ font-variant-numeric:tabular-nums; }
+    main > section[data-view]{ display:none; }
+    main > section[data-view].active{ display:block; }
+  </style>
+</head>
+<body class="antialiased pb-24 md:pb-12">
+
+  <!-- زر واتساب عائم -->
+  <a href="https://wa.me/972595652477" target="_blank" rel="noopener noreferrer"
+     class="wa-float ios-press w-14 h-14 rounded-full bg-ios-green text-white shadow-xl flex items-center justify-center" aria-label="واتساب">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <!-- الهيدر -->
+  <div class="bg-[#1C1C1E] text-white/80 text-[11px]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-3">
+      <a href="tel:+972595652477" class="flex items-center gap-1.5" dir="ltr">+972 59 565 2477</a>
+      <a href="mailto:info.letgoodness@gmail.com" class="truncate" dir="ltr">info.letgoodness@gmail.com</a>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 ios-glass border-b border-black/[0.06] dark:border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-3 ios-press">
+        <div class="w-10 h-10 ios-squircle bg-gradient-to-br from-[#FF2D55] via-[#FF5E3A] to-[#FF9500] flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-black dark:text-white">Let Goodness</div>
+          <div class="text-[11px] font-medium text-ios-gray">لنجعل الخير</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 bg-black/[0.04] dark:bg-white/[0.08] p-1 rounded-full">
+        <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-semibold text-black dark:text-white bg-white dark:bg-ios-darkElevated shadow-sm">الرئيسية</a>
+        <a href="#campaigns" class="px-4 py-1.5 rounded-full text-sm font-medium text-ios-gray hover:text-black dark:hover:text-white">الحملات</a>
+        <a href="#zakat" class="px-4 py-1.5 rounded-full text-sm font-medium text-ios-gray hover:text-black dark:hover:text-white">حاسبة الزكاة</a>
+        <a href="#impact" class="px-4 py-1.5 rounded-full text-sm font-medium text-ios-gray hover:text-black dark:hover:text-white">الأثر</a>
+        <a href="#videos" class="px-4 py-1.5 rounded-full text-sm font-medium text-ios-gray hover:text-black dark:hover:text-white">الفيديوهات</a>
+        <a href="#contact" class="px-4 py-1.5 rounded-full text-sm font-medium text-ios-gray hover:text-black dark:hover:text-white">تواصل</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="menuBtn" type="button" aria-label="القائمة" class="md:hidden ios-press w-9 h-9 rounded-full bg-black/[0.06] dark:bg-white/[0.12] flex items-center justify-center text-black dark:text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <select id="currencySelect" class="hidden sm:block text-xs font-bold bg-black/[0.06] dark:bg-white/[0.12] rounded-full px-2 py-1.5 outline-none">
+          <option value="USD">$ USD</option>
+          <option value="ILS">₪ ILS</option>
+          <option value="EUR">€ EUR</option>
+          <option value="JOD">د.أ JOD</option>
+        </select>
+
+        <button id="themeToggle" aria-label="تبديل المظهر" class="ios-press w-9 h-9 rounded-full bg-black/[0.06] dark:bg-white/[0.12] flex items-center justify-center text-black dark:text-yellow-300">
+          <svg id="moonIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="sunIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <button onclick="openDonationModal('تبرع عام - Let Goodness')" class="ios-press px-4 py-2 rounded-full bg-ios-blue hover:bg-blue-600 text-white text-sm font-bold shadow-sm">تبرع الآن</button>
+      </div>
+    </div>
+  </header>
+  <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-ios-darkCard border-b border-black/[0.06] dark:border-white/[0.08] shadow-lg px-4 py-3 space-y-1">
+    <a href="#home" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">الرئيسية</a>
+    <a href="#campaigns" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">الحملات</a>
+    <a href="#videos" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">الفيديوهات</a>
+    <a href="#zakat" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">حاسبة الزكاة</a>
+    <a href="#impact" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">الأثر</a>
+    <a href="#about" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">من نحن</a>
+    <a href="#contact" class="block px-3 py-2.5 rounded-xl font-semibold text-black dark:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">تواصل</a>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero -->
+    <section id="home" class="pt-5 sm:pt-8 pb-6">
+      <div class="relative overflow-hidden rounded-[32px] p-7 sm:p-12 text-white shadow-xl bg-gradient-to-br from-[#0A84FF] via-[#5E5CE6] to-[#BF5AF2]">
+        <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-white/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-[#FF2D55]/30 blur-3xl"></div>
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> منصة تبرع آمنة
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.2] mb-4">
+            لنجعل الخير <span class="opacity-90">عادة يومية</span>
+          </h1>
+          <p class="text-base sm:text-lg opacity-90 leading-relaxed mb-7">
+            نوصل عطاءكم بشفافية وسرعة للأسر المتعففة والأيتام والمرضى، ونرسل لكم إيصالاً بعد كل تبرع.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="openDonationModal('تبرع عام - Let Goodness')" class="ios-press flex-1 sm:flex-none px-7 py-3.5 rounded-full bg-white text-[#0A84FF] font-extrabold shadow-lg">تبرع الآن</button>
+            <a href="https://wa.me/972595652477" target="_blank" rel="noopener noreferrer" class="ios-press flex-1 sm:flex-none px-7 py-3.5 rounded-full bg-white/20 font-bold text-center">تواصل عبر واتساب</a>
+          </div>
+          <div class="flex flex-wrap gap-4 mt-7 text-xs font-semibold opacity-95">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> دفع آمن عبر PayPal</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg> إيصال بعد كل تبرع</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg> توثيق كل عملية</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+      <!-- إحصائيات حية -->
+      <div class="hidden grid grid-cols-3 gap-3 sm:gap-4 mt-4">
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="w-9 h-9 ios-squircle bg-ios-blue/12 text-ios-blue flex items-center justify-center mb-3">👥</div>
+          <div class="text-xl sm:text-3xl font-extrabold text-black dark:text-white" data-counter="12500">+0</div>
+          <div class="text-xs text-ios-gray mt-0.5">مستفيد</div>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="w-9 h-9 ios-squircle bg-ios-green/12 text-ios-green flex items-center justify-center mb-3">✓</div>
+          <div class="text-xl sm:text-3xl font-extrabold text-black dark:text-white" data-counter="48">0</div>
+          <div class="text-xs text-ios-gray mt-0.5">حملة مكتملة</div>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="w-9 h-9 ios-squircle bg-ios-orange/12 text-ios-orange flex items-center justify-center mb-3">⭐</div>
+          <div class="text-xl sm:text-3xl font-extrabold text-black dark:text-white" data-counter="180">+0</div>
+          <div class="text-xs text-ios-gray mt-0.5">متطوع</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الحملات + فلترة + بحث -->
+    <section id="campaigns" class="py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 px-1">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-black dark:text-white">الحملات الحالية</h2>
+          <p class="text-sm text-ios-gray">اختر الحملة التي ترغب في المساهمة بها</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="filter-btn tab-active px-3 py-1.5 rounded-full text-xs font-bold" data-filter="all">الكل</button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/[0.05] dark:bg-white/[0.08]" data-filter="urgent">عاجل</button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/[0.05] dark:bg-white/[0.08]" data-filter="education">تعليم</button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/[0.05] dark:bg-white/[0.08]" data-filter="health">صحة</button>
+          <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-black/[0.05] dark:bg-white/[0.08]" data-filter="water">مياه</button>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <input id="searchInput" type="text" placeholder="ابحث عن حملة..." class="ios-input" />
+      </div>
+
+      <div id="campaignsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- حاسبة الزكاة -->
+    <section id="zakat" class="py-6 sm:py-8">
+      <div class="rounded-[24px] bg-white dark:bg-ios-darkCard p-6 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 ios-squircle bg-ios-green/12 text-ios-green flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg></div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-black dark:text-white">حاسبة الزكاة</h2>
+            <p class="text-xs text-ios-gray">احسب زكاة مالك بسهولة (2.5%)</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">إجمالي المال الخاضع للزكاة</label>
+            <input id="zakatAmount" type="number" min="0" placeholder="أدخل المبلغ" class="ios-input" />
+          </div>
+          <div class="flex gap-2">
+            <button onclick="calculateZakat('cash')" class="ios-press flex-1 py-2.5 rounded-xl bg-ios-blue/10 text-ios-blue font-bold text-sm">نقد</button>
+            <button onclick="calculateZakat('gold')" class="ios-press flex-1 py-2.5 rounded-xl bg-ios-orange/10 text-ios-orange font-bold text-sm">ذهب</button>
+            <button onclick="calculateZakat('stocks')" class="ios-press flex-1 py-2.5 rounded-xl bg-ios-purple/10 text-ios-purple font-bold text-sm">أسهم</button>
+          </div>
+          <div id="zakatResult" class="rounded-2xl bg-ios-green/10 border border-ios-green/25 p-4 text-center hidden">
+            <div class="text-xs text-ios-gray mb-1">الزكاة المستحقة</div>
+            <div id="zakatValue" class="text-2xl font-extrabold text-ios-green">$0</div>
+            <button onclick="donateZakat()" class="ios-press mt-3 px-5 py-2 rounded-full bg-ios-green text-white font-bold text-sm">تبرع بهذا المبلغ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأثر -->
+    <section id="impact" class="py-6 sm:py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-4 px-1">أثركم بالصور</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-5 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="text-xs font-bold text-ios-orange mb-2">قبل التبرع</div>
+          <div class="h-36 rounded-2xl bg-gradient-to-br from-gray-300 to-gray-500 flex items-center justify-center text-white text-4xl"><svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+          <p class="text-sm text-ios-gray mt-3">أسر بدون سلة غذائية</p>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-5 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="text-xs font-bold text-ios-green mb-2">بعد التبرع</div>
+          <div class="h-36 rounded-2xl bg-gradient-to-br from-ios-green to-ios-teal flex items-center justify-center text-white text-4xl"><svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+          <p class="text-sm text-ios-gray mt-3">سلال غذائية تصل للأسر</p>
+        </div>
+      </div>
+
+      <div class="hidden mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="text-ios-orange text-lg">★★★★★</div>
+          <p class="text-sm text-ios-gray mt-2">"شفافية رائعة، وصلني إيصال خلال دقائق."</p>
+          <div class="text-xs font-bold mt-2 text-black dark:text-white">— أحمد م.</div>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="text-ios-orange text-lg">★★★★★</div>
+          <p class="text-sm text-ios-gray mt-2">"أفضل منصة تبرع استخدمتها."</p>
+          <div class="text-xs font-bold mt-2 text-black dark:text-white">— سارة ع.</div>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="text-ios-orange text-lg">★★★★★</div>
+          <p class="text-sm text-ios-gray mt-2">"سهولة الدفع عبر PayPal ممتازة."</p>
+          <div class="text-xs font-bold mt-2 text-black dark:text-white">— محمد ك.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- كيف تساعد -->
+    <section id="how-to-help" class="py-6 sm:py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-5 px-1">كيف تصنع أثراً في 3 خطوات</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-5 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="w-10 h-10 ios-squircle bg-ios-blue text-white font-extrabold flex items-center justify-center mb-3">1</div>
+          <h3 class="font-bold text-base text-black dark:text-white mb-1">اختر الحملة</h3>
+          <p class="text-sm text-ios-gray">حدد المجال الذي تود دعمه.</p>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-5 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="w-10 h-10 ios-squircle bg-ios-green text-white font-extrabold flex items-center justify-center mb-3">2</div>
+          <h3 class="font-bold text-base text-black dark:text-white mb-1">حدد المبلغ</h3>
+          <p class="text-sm text-ios-gray">اختر المبلغ ونوع التبرع.</p>
+        </div>
+        <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-5 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="w-10 h-10 ios-squircle bg-ios-pink text-white font-extrabold flex items-center justify-center mb-3">3</div>
+          <h3 class="font-bold text-base text-black dark:text-white mb-1">أكمل الدفع</h3>
+          <p class="text-sm text-ios-gray">عبر PayPal أو واتساب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- التواصل -->
+    <section id="contact" class="py-6 sm:py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-2 px-1">تواصل معنا</h2>
+      <p class="text-sm text-ios-gray mb-5 px-1">نحن هنا دائماً لخدمتكم</p>
+
+      <div class="rounded-[22px] bg-white dark:bg-ios-darkCard shadow-sm border border-black/[0.04] dark:border-white/[0.06] overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+        <a href="https://wa.me/972595652477" target="_blank" class="ios-press flex items-center justify-between p-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 ios-squircle bg-ios-green text-white flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
+            <div>
+              <div class="font-bold text-black dark:text-white">واتساب</div>
+              <div class="text-sm text-ios-gray" dir="ltr">+972 59 565 2477</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-ios-green">مراسلة</span>
+        </a>
+
+        <div class="flex items-center justify-between p-4 gap-3">
+          <a href="mailto:info.letgoodness@gmail.com" class="ios-press flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-10 h-10 ios-squircle bg-ios-blue text-white flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg></div>
+            <div class="min-w-0">
+              <div class="font-bold text-black dark:text-white">البريد</div>
+              <div class="text-sm text-ios-gray truncate" dir="ltr">info.letgoodness@gmail.com</div>
+            </div>
+          </a>
+          <button onclick="copyText('info.letgoodness@gmail.com','تم نسخ البريد!')" class="ios-press px-3 py-2 rounded-xl bg-ios-blue/10 text-ios-blue text-xs font-bold">نسخ</button>
+        </div>
+
+        <div class="hidden flex items-center justify-between p-4 gap-3">
+          <a href="https://paypal.me/musicabcdmm" target="_blank" class="ios-press flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-10 h-10 ios-squircle bg-[#003087] text-white flex items-center justify-center">P</div>
+            <div class="min-w-0">
+              <div class="font-bold text-black dark:text-white">PayPal</div>
+              <div class="text-sm text-ios-gray truncate" dir="ltr">musicabcdmm@gmail.com</div>
+            </div>
+          </a>
+          <button onclick="copyText('musicabcdmm@gmail.com','تم نسخ بريد PayPal!')" class="ios-press px-3 py-2 rounded-xl bg-[#003087]/10 text-[#003087] dark:text-blue-300 text-xs font-bold">نسخ</button>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="mt-4 rounded-[22px] bg-white dark:bg-ios-darkCard p-5 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex flex-col items-center">
+        <div class="text-sm font-bold text-black dark:text-white mb-2">امسح للتبرع السريع</div>
+        <div id="qrContainer" class="p-3 bg-white rounded-2xl"></div>
+        <div class="text-[11px] text-ios-gray mt-2">أو شارك الرابط مع أصدقائك</div>
+        <button onclick="shareSite()" class="ios-press mt-3 px-4 py-2 rounded-full bg-ios-blue text-white text-xs font-bold">مشاركة الموقع</button>
+      </div>
+    </section>
+
+    <section id="videos" class="py-6 sm:py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-2 px-1">الفيديوهات</h2>
+      <p class="text-sm text-ios-gray mb-5 px-1">لحظات من عملنا في الميدان</p>
+      <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <section id="about" class="py-6 sm:py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-4 px-1">من نحن</h2>
+      <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-6 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-4 text-sm leading-relaxed text-black dark:text-white">
+        <p>Let Goodness جمعية خيرية تهدف إلى الوصول إلى الأسر المتعففة والأيتام والمرضى، وإيصال التبرعات إلى مستحقيها بشفافية وسرعة.</p>
+        <div><h3 class="font-bold text-base mb-1">رؤيتنا</h3><p>مجتمع يتكافل فيه الناس، ويصبح العطاء عادة يومية.</p></div>
+        <div><h3 class="font-bold text-base mb-1">رسالتنا</h3><p>تنظيم العطاء وإيصاله بطرق واضحة وموثوقة، مع متابعة الأثر.</p></div>
+        <div><h3 class="font-bold text-base mb-1">قيمنا</h3><p>الأمانة، والشفافية، وكرامة المستفيد.</p></div>
+        <p class="text-xs text-ios-gray">هذا نص تعريفي عام، عدّله ليعبّر عن الجمعية بدقة.</p>
+      </div>
+    </section>
+
+    <section id="legal" class="py-6 sm:py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-4 px-1">الخصوصية والشروط</h2>
+      <div class="rounded-[22px] bg-white dark:bg-ios-darkCard p-6 shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-4 text-sm leading-relaxed text-black dark:text-white">
+        <div><h3 class="font-bold text-base mb-1">البيانات التي نجمعها</h3><p>الاسم ورقم الجوال والبريد الإلكتروني ووجهة التبرع والمبلغ، وذلك لمعالجة التبرع وإرسال الإيصال والتواصل معك فقط.</p></div>
+        <div><h3 class="font-bold text-base mb-1">الدفع</h3><p>تتم عمليات الدفع عبر PayPal، ولا تمر بيانات بطاقتك على موقعنا.</p></div>
+        <div><h3 class="font-bold text-base mb-1">مشاركة البيانات</h3><p>لا نبيع بياناتك ولا نشاركها مع أطراف أخرى، إلا عند الحاجة القانونية.</p></div>
+        <div><h3 class="font-bold text-base mb-1">الاسترداد</h3><p>التبرعات غير قابلة للاسترداد، إلا في حال حدوث خطأ في عملية الدفع، ونتواصل معك لتصحيحه.</p></div>
+        <div><h3 class="font-bold text-base mb-1">طلب الحذف أو التعديل</h3><p>يمكنك في أي وقت طلب تعديل بياناتك أو حذفها عبر البريد الإلكتروني للجمعية.</p></div>
+        <p class="text-xs text-ios-gray">هذا النص عام، ويحتاج إلى مراجعة قانونية قبل النشر.</p>
+      </div>
+    </section>
+
+    <section id="campaign" class="py-6 sm:py-8">
+      <div id="campaignDetail"></div>
+    </section>
+
+    <footer class="py-8 text-center">
+      <div class="text-sm font-semibold text-ios-gray">Let Goodness © 2026</div>
+      <div class="text-xs text-ios-gray/80 mt-1">لنجعل الخير أسلوب حياة</div>
+      <div class="mt-3 flex justify-center gap-3 text-xs">
+        <a href="#home" class="text-ios-gray hover:text-ios-blue">الرئيسية</a>
+        <a href="#campaigns" class="text-ios-gray hover:text-ios-blue">الحملات</a>
+        <a href="#zakat" class="text-ios-gray hover:text-ios-blue">الزكاة</a>
+        <a href="#videos" class="text-ios-gray hover:text-ios-blue">الفيديوهات</a>
+        <a href="#about" class="text-ios-gray hover:text-ios-blue">من نحن</a>
+        <a href="#legal" class="text-ios-gray hover:text-ios-blue">الخصوصية والشروط</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- شريط سفلي للجوال -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 ios-glass rounded-[28px] border border-black/[0.08] dark:border-white/[0.12] shadow-lg px-2 py-2 flex items-center justify-around">
+    <a href="#home" class="ios-press flex flex-col items-center gap-0.5 px-3 py-1 text-ios-blue"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="text-[10px] font-bold">الرئيسية</span></a>
+    <a href="#campaigns" class="ios-press flex flex-col items-center gap-0.5 px-3 py-1 text-ios-gray"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="text-[10px] font-bold">الحملات</span></a>
+    <button onclick="openDonationModal('تبرع عام - Let Goodness')" class="ios-press flex flex-col items-center gap-0.5 px-3 py-1 text-ios-pink"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="text-[10px] font-bold">تبرع</span></button>
+    <a href="#contact" class="ios-press flex flex-col items-center gap-0.5 px-3 py-1 text-ios-gray"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="text-[10px] font-bold">تواصل</span></a>
+  </nav>
+
+  <!-- نافذة التبرع -->
+  <div id="donationModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center">
+    <div id="modalBackdrop" onclick="closeDonationModal()" class="sheet-backdrop fixed inset-0 bg-black/40 backdrop-blur-[2px] opacity-0"></div>
+    <div id="modalPanel" class="sheet-panel relative z-10 w-full sm:max-w-lg bg-white dark:bg-ios-darkCard rounded-t-[28px] sm:rounded-[28px] shadow-2xl transform translate-y-full sm:translate-y-8 sm:opacity-0 max-h-[92vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1.5 rounded-full bg-black/15 dark:bg-white/20 mx-auto mt-3 sm:hidden"></div>
+      <div class="p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold text-ios-blue">نموذج التبرع</span>
+            <h3 id="modalCampaignTitle" class="text-lg sm:text-xl font-extrabold text-black dark:text-white mt-0.5">تبرع عام - Let Goodness</h3>
+          </div>
+          <button onclick="closeDonationModal()" class="ios-press w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.12] flex items-center justify-center text-ios-gray">✕</button>
+        </div>
+
+        <form id="donationForm" onsubmit="return false;" class="space-y-4">
+          <input type="text" id="hp_field" name="website" tabindex="-1" autocomplete="off" class="hidden" />
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">نوع التبرع</label>
+            <div class="bg-black/[0.05] dark:bg-white/[0.08] p-1 rounded-xl grid grid-cols-3 gap-1">
+              <button type="button" onclick="selectDonationType(this,'صدقة جارية')" class="type-btn py-2 rounded-lg text-xs font-bold bg-white dark:bg-ios-darkElevated text-black dark:text-white shadow-sm">صدقة جارية</button>
+              <button type="button" onclick="selectDonationType(this,'زكاة')" class="type-btn py-2 rounded-lg text-xs font-semibold text-ios-gray">زكاة</button>
+              <button type="button" onclick="selectDonationType(this,'تبرع عام')" class="type-btn py-2 rounded-lg text-xs font-semibold text-ios-gray">تبرع عام</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">الاسم الكامل <span class="text-ios-pink">*</span></label>
+            <input id="donorName" type="text" placeholder="أدخل اسمك" class="ios-input" required />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">رقم الجوال <span class="text-ios-pink">*</span></label>
+            <input id="donorPhone" type="tel" placeholder="+972 59 000 0000" dir="ltr" class="ios-input" required />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">البريد الإلكتروني</label>
+            <input id="donorEmail" type="email" placeholder="example@email.com" dir="ltr" class="ios-input" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">الأشخاص المراد التبرع لهم/عنهم <span class="text-ios-gray/60">(اختياري)</span></label>
+            <input id="donorBeneficiaries" type="text" placeholder="مثال: عن روح الوالد" class="ios-input" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">المبلغ (<span id="currencyLabel">$</span>) <span class="text-ios-pink">*</span></label>
+            <div class="grid grid-cols-4 gap-2 mb-2.5">
+              <button type="button" onclick="selectAmount(10,this)" class="amount-btn ios-press py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.12] text-sm font-bold">10</button>
+              <button type="button" onclick="selectAmount(25,this)" class="amount-btn ios-press py-2 rounded-xl border-2 border-ios-blue bg-ios-blue/10 text-sm font-bold text-ios-blue">25</button>
+              <button type="button" onclick="selectAmount(50,this)" class="amount-btn ios-press py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.12] text-sm font-bold">50</button>
+              <button type="button" onclick="selectAmount(100,this)" class="amount-btn ios-press py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.12] text-sm font-bold">100</button>
+            </div>
+            <input id="customAmount" type="number" min="1" value="25" class="ios-input" required />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ios-gray mb-1.5">وصف / ملاحظات <span class="text-ios-gray/60">(اختياري)</span></label>
+            <textarea id="donorDescription" rows="3" placeholder="أي تفاصيل إضافية..." class="ios-input resize-none"></textarea>
+          </div>
+
+          <label class="flex items-center gap-2 text-sm font-semibold text-black dark:text-white cursor-pointer">
+            <input id="monthlyDonation" type="checkbox" class="w-4 h-4 accent-ios-blue" />
+            أرغب بالتبرع الشهري (سنتواصل معك لترتيبه)
+          </label>
+
+          <div class="rounded-2xl bg-ios-blue/[0.07] dark:bg-ios-blue/15 border border-ios-blue/20 p-4 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-[#003087] flex items-center justify-center text-white font-extrabold text-sm">P</div>
+              <div>
+                <div class="font-bold text-sm text-black dark:text-white">الدفع عبر PayPal</div>
+                <div class="text-[11px] text-ios-gray">آمن ومشفّر</div>
+              </div>
+            </div>
+            <div id="paypal-button-container"></div>
+            <button type="button" onclick="payWithPayPalMe()" class="hidden ios-press w-full py-3 rounded-xl bg-[#003087] hover:bg-[#002060] text-white font-bold text-sm shadow-md">الدفع عبر PayPal.me</button>
+            <div class="hidden grid grid-cols-3 gap-2">
+              <div class="text-center text-[11px] font-bold text-ios-gray bg-white dark:bg-ios-darkElevated rounded-lg py-2">Visa</div>
+              <div class="text-center text-[11px] font-bold text-ios-gray bg-white dark:bg-ios-darkElevated rounded-lg py-2">MasterCard</div>
+              <div class="text-center text-[11px] font-bold text-ios-gray bg-white dark:bg-ios-darkElevated rounded-lg py-2">Apple Pay</div>
+            </div>
+            <p class="text-[11px] text-ios-gray text-center">سيتم الخصم بالدولار (USD) بسعر صرف تقريبي للعملة المختارة</p>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button type="button" onclick="sendViaWhatsApp()" class="ios-press w-full py-3.5 rounded-2xl bg-ios-green text-white font-bold shadow-md shadow-green-500/20">إرسال وتأكيد عبر واتساب</button>
+            <button type="button" onclick="copyDonationSummary()" class="ios-press w-full py-3 rounded-2xl bg-black/[0.05] dark:bg-white/[0.08] text-black dark:text-white font-semibold text-sm">نسخ ملخص التبرع</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- تنبيه الإضافة إلى الشاشة الرئيسية (iPhone) -->
+  <div id="iosInstall" class="hidden fixed bottom-24 left-4 right-4 z-40 rounded-2xl bg-white dark:bg-ios-darkCard shadow-xl border border-black/[0.06] dark:border-white/[0.08] p-4 text-sm flex items-start gap-3">
+    <div class="flex-1 text-black dark:text-white">
+      <div class="font-bold mb-0.5">أضف Let Goodness إلى شاشتك الرئيسية</div>
+      <div class="text-ios-gray text-xs">اضغط زر المشاركة في Safari، ثم اختر "إضافة إلى الشاشة الرئيسية".</div>
+    </div>
+    <button id="iosInstallClose" aria-label="إغلاق" class="w-7 h-7 rounded-full bg-black/[0.06] dark:bg-white/[0.12] text-ios-gray">✕</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="iosToast" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-black/85 dark:bg-white/95 text-white dark:text-black text-sm font-bold shadow-xl opacity-0 transition-opacity duration-300">تم!</div>
+
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAA_gmKxf2oRqdc0UhCfyB18br0e7KQEvDAT_tlaVomdJ2r8EWcTBoXPJ0jywhVQCMRo8PmkNTwyVo-jD4&currency=USD&components=buttons&disable-funding=credit,card"></script>
+
+  <script>
+    /* ========== التنقل بين الصفحات داخل الملف ========== */
+    const VIEW_OF = { home:'home', 'how-to-help':'home', impact:'home', campaigns:'campaigns', zakat:'zakat', contact:'contact', videos:'videos', about:'about', legal:'legal', campaign:'campaign' };
+    document.querySelectorAll('main > section').forEach(s => { if (VIEW_OF[s.id]) s.dataset.view = VIEW_OF[s.id]; });
+    function showView(name){
+      document.querySelectorAll('main > section[data-view]').forEach(s => s.classList.toggle('active', s.dataset.view === name));
+      document.querySelectorAll('nav.fixed a[href^="#"]').forEach(a => {
+        const on = VIEW_OF[a.getAttribute('href').slice(1)] === name;
+        a.classList.toggle('text-ios-blue', on);
+        a.classList.toggle('text-ios-gray', !on);
+      });
+    }
+    function route(){
+      const hash = location.hash.slice(1) || 'home';
+      if (hash.startsWith('campaign-')){
+        renderCampaignPage(hash.slice('campaign-'.length));
+        showView('campaign');
+        window.scrollTo(0, 0);
+        return;
+      }
+      const id = hash;
+      const view = VIEW_OF[id] || 'home';
+      showView(view);
+      window.scrollTo(0, 0);
+      if (id !== view){ const el = document.getElementById(id); if (el) el.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', route);
+    setTimeout(route, 0);
+
+    /* ========== الفيديوهات ========== */
+    /* أضف فيديوهاتك هنا. يوتيوب يُعرض داخل الصفحة، وأي رابط آخر يُعرض كزر يفتح الفيديو */
+    const VIDEOS = [
+      // { title: 'جولة في توزيع السلال الغذائية', url: 'https://www.youtube.com/watch?v=XXXXXXXXXXX' },
+    ];
+    function ytId(url){
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+      return m ? m[1] : null;
+    }
+    async function renderVideos(){
+      const grid = document.getElementById('videosGrid');
+      if (!grid) return;
+      const safe = x => String(x ?? '').replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+      let remote = [];
+      try {
+        const res = await fetch('/api/media', { credentials: 'same-origin' });
+        if (res.ok) remote = (await res.json()).filter(m => m.kind === 'video');
+      } catch (_) {}
+      const list = [
+        ...remote.map(m => ({ title: m.title, url: m.url })),
+        ...VIDEOS.filter(v => /^https:\/\//.test(v.url)),
+      ];
+      if (!list.length){
+        grid.innerHTML = '<p class="text-sm text-ios-gray text-center py-10 md:col-span-2">لا توجد فيديوهات بعد.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(v => {
+        const title = safe(v.title);
+        const id = ytId(v.url);
+        let media;
+        if (v.url.startsWith('/api/')) {
+          media = `<video class="w-full aspect-video rounded-2xl bg-black" src="${safe(v.url)}" controls playsinline preload="metadata"></video>`;
+        } else if (id) {
+          media = `<iframe class="w-full aspect-video rounded-2xl" src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        } else {
+          media = `<a href="${safe(v.url)}" target="_blank" rel="noopener noreferrer" class="ios-press flex items-center justify-center w-full aspect-video rounded-2xl bg-ios-blue text-white font-bold">شاهد الفيديو ↗</a>`;
+        }
+        return `<article class="rounded-[22px] bg-white dark:bg-ios-darkCard p-4 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">${media}<h3 class="font-bold mt-3 text-black dark:text-white">${title}</h3></article>`;
+      }).join('');
+    }
+    renderVideos();
+
+    /* ========== قائمة الجوال ========== */
+    document.getElementById('menuBtn')?.addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+
+    /* ========== تنبيه iPhone ========== */
+    (function(){
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+      const box = document.getElementById('iosInstall');
+      if (isIOS && !standalone && !sessionStorage.getItem('iosInstallDismissed')) box.classList.remove('hidden');
+      document.getElementById('iosInstallClose').addEventListener('click', () => {
+        box.classList.add('hidden');
+        sessionStorage.setItem('iosInstallDismissed', '1');
+      });
+    })();
+
+    /* ========== صفحة كل حملة ========== */
+    const TARGET_ICON = '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>';
+    const WA_ICON = '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+    function campaignById(id){ return CAMPAIGNS.find(c => c.id === id); }
+    function renderCampaignPage(id){
+      const box = document.getElementById('campaignDetail');
+      if (!box) return;
+      const c = campaignById(id);
+      if (!c){
+        box.innerHTML = '<p class="text-center py-10 text-ios-gray">الحملة غير موجودة.</p><div class="text-center"><a href="#campaigns" class="text-ios-blue font-semibold">العودة إلى الحملات</a></div>';
+        return;
+      }
+      const rate = CURRENCIES[currentCurrency].rate;
+      const sym = CURRENCIES[currentCurrency].symbol;
+      const targetFmt = sym + Math.round(c.target * rate).toLocaleString('en-US');
+      box.innerHTML = `
+        <a href="#campaigns" class="inline-flex items-center gap-1 text-sm font-semibold text-ios-blue mb-4">‹ العودة إلى الحملات</a>
+        <article class="rounded-[28px] bg-white dark:bg-ios-darkCard p-6 sm:p-8 shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-14 h-14 ios-squircle bg-ios-${c.color} text-white flex items-center justify-center">${TARGET_ICON}</div>
+            <div>
+              <h2 class="text-2xl font-extrabold text-black dark:text-white">${c.title}</h2>
+              <span class="text-xs font-semibold text-ios-${c.color}">${c.tag}</span>
+            </div>
+          </div>
+          <p class="text-base leading-relaxed text-ios-gray dark:text-gray-300 mb-6">${c.desc}</p>
+          <div class="rounded-2xl bg-black/[0.03] dark:bg-white/[0.06] p-4 mb-6 flex justify-between text-sm font-bold">
+            <span>الهدف</span><span>${targetFmt}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="donateCampaign('${c.id}')" class="ios-press flex-1 py-3.5 rounded-2xl bg-ios-blue text-white font-bold">ساهم في هذه الحملة</button>
+            <button onclick="shareCampaignById('${c.id}')" class="ios-press w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center" aria-label="مشاركة عبر واتساب">${WA_ICON}</button>
+          </div>
+        </article>`;
+    }
+    function donateCampaign(id){ const c = campaignById(id); if (c) openDonationModal(c.title); }
+    function shareCampaignById(id){ const c = campaignById(id); if (c) shareCampaign(c.title); }
+
+    /* ========== البيانات ========== */
+    const CAMPAIGNS = [
+      { id:'food', title:'سلة غذائية للأسر المتعففة', tag:'عاجل • إغاثة', color:'orange', current:7450, target:10000, desc:'سلال غذائية متكاملة لأسرة كاملة لمدة شهر.', filters:['urgent'], deadline:'2026-01-15' },
+      { id:'orphan', title:'كفالة الأيتام والتعليم', tag:'تعليم • كفالة', color:'purple', current:12000, target:15000, desc:'دعم الأطفال الأيتام بالمستلزمات المدرسية والكفالة.', filters:['education'], deadline:'2026-02-01' },
+      { id:'health', title:'الدعم الطبي والعلاج', tag:'صحة • أولوية', color:'pink', current:6200, target:12000, desc:'توفير الأدوية وتغطية العمليات العاجلة للمرضى.', filters:['health','urgent'], deadline:'2026-01-20' },
+      { id:'water', title:'مشاريع المياه النظيفة', tag:'صدقة جارية', color:'blue', current:9100, target:10000, desc:'مياه شرب نقية عبر خزانات ومحطات تحلية.', filters:['water'], deadline:'2026-02-15' }
+    ];
+
+    const CURRENCIES = { USD:{symbol:'$',rate:1}, ILS:{symbol:'₪',rate:3.7}, EUR:{symbol:'€',rate:0.92}, JOD:{symbol:'د.أ',rate:0.71} };
+    let currentCurrency = 'USD';
+
+    let selectedCampaign = 'تبرع عام - Let Goodness';
+    let selectedType = 'صدقة جارية';
+    let zakatComputed = 0;
+
+    /* ========== الوضع الليلي ========== */
+    const themeToggle = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('moonIcon');
+    const sunIcon = document.getElementById('sunIcon');
+    const htmlEl = document.documentElement;
+    function updateThemeIcons(){
+      const isDark = htmlEl.classList.contains('dark');
+      moonIcon.classList.toggle('hidden', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+      htmlEl.classList.add('dark');
+    }
+    updateThemeIcons();
+    themeToggle.addEventListener('click', () => { htmlEl.classList.toggle('dark'); updateThemeIcons(); });
+
+    /* ========== العملة ========== */
+    const currencySelect = document.getElementById('currencySelect');
+    const currencyLabel = document.getElementById('currencyLabel');
+    currencySelect.addEventListener('change', e => {
+      currentCurrency = e.target.value;
+      currencyLabel.textContent = CURRENCIES[currentCurrency].symbol;
+      renderCampaigns();
+    });
+
+    /* ========== العدادات ========== */
+    document.querySelectorAll('[data-counter]').forEach(el => {
+      const target = +el.dataset.counter;
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const interval = setInterval(() => {
+        cur += step;
+        if (cur >= target){ cur = target; clearInterval(interval); }
+        el.textContent = '+' + cur.toLocaleString('en-US');
+      }, 25);
+    });
+
+    /* ========== الحملات ========== */
+    function renderCampaigns(filter='all', query=''){
+      const grid = document.getElementById('campaignsGrid');
+      grid.innerHTML = '';
+      const rate = CURRENCIES[currentCurrency].rate;
+      const sym = CURRENCIES[currentCurrency].symbol;
+
+      CAMPAIGNS.forEach(c => {
+        if (filter !== 'all' && !c.filters.includes(filter)) return;
+        if (query && !c.title.includes(query) && !c.desc.includes(query)) return;
+
+        const pct = Math.min(100, Math.round((c.current / c.target) * 100));
+        const currentFmt = sym + Math.round(c.current * rate).toLocaleString('en-US');
+        const targetFmt = sym + Math.round(c.target * rate).toLocaleString('en-US');
+
+        const card = document.createElement('article');
+        card.className = 'rounded-[24px] bg-white dark:bg-ios-darkCard p-5 sm:p-6 shadow-sm border border-black/[0.04] dark:border-white/[0.06] flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 ios-squircle bg-gradient-to-br from-ios-${c.color} to-ios-${c.color} text-white flex items-center justify-center text-xl"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+                <div>
+                  <h3 class="font-bold text-lg text-black dark:text-white"><a href="#campaign-${c.id}" class="hover:underline">${c.title}</a></h3>
+                  <span class="inline-block text-xs font-semibold text-ios-${c.color}">${c.tag}</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-ios-gray dark:text-gray-300 leading-relaxed mb-5">${c.desc}</p>
+          </div>
+          <div>
+            <div class="flex justify-between items-center text-xs font-bold mb-2">
+              <span class="text-black dark:text-white">الهدف: ${targetFmt}</span>
+              <span class="text-ios-gray"></span>
+            </div>
+            <div class="hidden w-full h-2.5 bg-black/[0.06] dark:bg-white/[0.1] rounded-full overflow-hidden mb-2">
+              <div class="progress-fill h-full bg-ios-${c.color} rounded-full" style="width:${pct}%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-ios-gray mb-5">
+              <span></span>
+              <span class="countdown-box" data-deadline="${c.deadline}">⏳</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openDonationModal('${c.title}')" class="ios-press flex-1 py-3 rounded-2xl bg-ios-${c.color}/12 hover:bg-ios-${c.color}/20 text-ios-${c.color} font-bold text-sm">ساهم الآن</button>
+              <button onclick="shareCampaign('${c.title}')" class="ios-press w-11 h-11 rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center" title="مشاركة عبر واتساب" aria-label="مشاركة عبر واتساب"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      startCountdowns();
+    }
+
+    /* ========== العداد التنازلي ========== */
+    function startCountdowns(){
+      document.querySelectorAll('.countdown-box').forEach(el => {
+        const deadline = new Date(el.dataset.deadline);
+        const update = () => {
+          const diff = deadline - new Date();
+          if (!el.dataset.deadline || diff <= 0){ el.textContent = ''; return; }
+          const days = Math.floor(diff / (1000*60*60*24));
+          const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+          el.textContent = `بقي ${days} يوم ${hours} س`;
+        };
+        update();
+        if (!el._timer) el._timer = setInterval(update, 60000);
+      });
+    }
+
+    /* ========== فلترة + بحث ========== */
+    let currentFilter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-black/[0.05]','dark:bg-white/[0.08]');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-black/[0.05]','dark:bg-white/[0.08]');
+        currentFilter = btn.dataset.filter;
+        renderCampaigns(currentFilter, document.getElementById('searchInput').value.trim());
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      renderCampaigns(currentFilter, e.target.value.trim());
+    });
+
+    /* ========== مشاركة ========== */
+    function shareCampaign(title){
+      const url = location.href;
+      const text = `ساهم معي في حملة "${title}" عبر Let Goodness — ${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+    function shareSite(){
+      const text = 'منصة Let Goodness للتبرع — لنجعل الخير عادة يومية';
+      if (navigator.share){ navigator.share({ title:'Let Goodness', text, url:location.href }).catch(()=>{}); }
+      else { window.open(`https://wa.me/?text=${encodeURIComponent(text+' '+location.href)}`,'_blank'); }
+    }
+
+    /* ========== حاسبة الزكاة ========== */
+    function calculateZakat(type){
+      const amt = parseFloat(document.getElementById('zakatAmount').value) || 0;
+      if (amt <= 0){ showToast('أدخل مبلغاً صحيحاً'); return; }
+      zakatComputed = +(amt * 0.025).toFixed(2);
+      document.getElementById('zakatResult').classList.remove('hidden');
+      document.getElementById('zakatValue').textContent = CURRENCIES[currentCurrency].symbol + zakatComputed.toLocaleString('en-US');
+    }
+    function donateZakat(){
+      openDonationModal('زكاة - Let Goodness');
+      setTimeout(()=>{
+        document.getElementById('customAmount').value = Math.max(1, Math.round(zakatComputed));
+        selectDonationType(document.querySelectorAll('.type-btn')[1], 'زكاة');
+      }, 350);
+    }
+
+    /* ========== النافذة ========== */
+    const modal = document.getElementById('donationModal');
+    const backdrop = document.getElementById('modalBackdrop');
+    const panel = document.getElementById('modalPanel');
+    const modalTitle = document.getElementById('modalCampaignTitle');
+
+    function openDonationModal(campaignName){
+      selectedCampaign = campaignName;
+      modalTitle.textContent = campaignName;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(()=>{
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-y-full','sm:translate-y-8','sm:opacity-0');
+      });
+      loadDonorData();
+      renderPayPalButtons();
+    }
+    function closeDonationModal(){
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-y-full','sm:translate-y-8','sm:opacity-0');
+      setTimeout(()=>{ modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+    }
+
+    /* ========== حفظ بيانات المتبرع ========== */
+    function loadDonorData(){ return;
+      try{
+        const data = JSON.parse(localStorage.getItem('lg_donor') || '{}');
+        if (data.name) document.getElementById('donorName').value = data.name;
+        if (data.phone) document.getElementById('donorPhone').value = data.phone;
+        if (data.email) document.getElementById('donorEmail').value = data.email;
+      } catch(e){}
+    }
+    function saveDonorData(data){ return;
+      try{
+        const old = JSON.parse(localStorage.getItem('lg_donor') || '{}');
+        localStorage.setItem('lg_donor', JSON.stringify({
+          name: data.name || old.name,
+          phone: data.phone || old.phone,
+          email: data.email || old.email
+        }));
+      } catch(e){}
+    }
+
+    /* ========== نوع التبرع ========== */
+    function selectDonationType(btn, type){
+      selectedType = type;
+      document.querySelectorAll('.type-btn').forEach(b => {
+        b.className = 'type-btn py-2 rounded-lg text-xs font-semibold text-ios-gray';
+      });
+      btn.className = 'type-btn py-2 rounded-lg text-xs font-bold bg-white dark:bg-ios-darkElevated text-black dark:text-white shadow-sm';
+    }
+
+    /* ========== المبلغ ========== */
+    function selectAmount(amount, btn){
+      document.getElementById('customAmount').value = amount;
+      document.querySelectorAll('.amount-btn').forEach(b => {
+        b.className = 'amount-btn ios-press py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.12] text-sm font-bold';
+      });
+      btn.className = 'amount-btn ios-press py-2 rounded-xl border-2 border-ios-blue bg-ios-blue/10 text-sm font-bold text-ios-blue';
+      renderPayPalButtons();
+    }
+
+    /* ========== جمع البيانات ========== */
+    function getFormData(){
+      return {
+        name: document.getElementById('donorName').value.trim(),
+        phone: document.getElementById('donorPhone').value.trim(),
+        email: document.getElementById('donorEmail').value.trim(),
+        beneficiaries: document.getElementById('donorBeneficiaries').value.trim(),
+        amount: document.getElementById('customAmount').value || '25',
+        description: document.getElementById('donorDescription').value.trim(),
+        campaign: selectedCampaign,
+        type: selectedType,
+        monthly: document.getElementById('monthlyDonation').checked
+      };
+    }
+
+    function validateForm(data){
+      if (document.getElementById('hp_field').value) return false;
+      if (!data.name){ showToast('يرجى إدخال الاسم'); document.getElementById('donorName').focus(); return false; }
+      const phoneRegex = /^[+\d\s\-()]{7,}$/;
+      if (!data.phone || !phoneRegex.test(data.phone)){ showToast('رقم جوال غير صالح'); document.getElementById('donorPhone').focus(); return false; }
+      if (!data.amount || Number(data.amount) < 1){ showToast('مبلغ غير صالح'); document.getElementById('customAmount').focus(); return false; }
+      return true;
+    }
+
+    function buildWhatsAppMessage(data){
+      let msg = `السلام عليكم فريق Let Goodness،\n\nأرغب في تقديم تبرع:\n`;
+      msg += `📌 *الحملة:* ${data.campaign}\n`;
+      msg += `📌 *نوع التبرع:* ${data.type}\n`;
+      msg += `👤 *الاسم:* ${data.name}\n`;
+      msg += `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg> *الجوال:* ${data.phone}\n`;
+      if (data.email) msg += `📧 *البريد:* ${data.email}\n`;
+      if (data.beneficiaries) msg += `🤲 *التبرع عن/لـ:* ${data.beneficiaries}\n`;
+      msg += `💰 *المبلغ:* ${CURRENCIES[currentCurrency].symbol}${data.amount} ${currentCurrency}\n`;
+      if (data.monthly) msg += `🔁 *تبرع شهري متكرر*\n`;
+      if (data.description) msg += `📝 *ملاحظات:* ${data.description}\n`;
+      msg += `\nوسيلة الدفع: PayPal`;
+      return msg;
+    }
+
+    function sendViaWhatsApp(){
+      const data = getFormData();
+      if (!validateForm(data)) return;
+      saveDonorData(data);
+      logDonation(data);
+      localStorage.setItem('lg_last_donation', new Date().toISOString());
+      window.open(`https://wa.me/972595652477?text=${encodeURIComponent(buildWhatsAppMessage(data))}`, '_blank');
+      closeDonationModal();
+    }
+
+    function payWithPayPalMe(){ showToast('استخدم زر PayPal في النموذج'); return;
+      const data = getFormData();
+      if (!validateForm(data)) return;
+      saveDonorData(data);
+      const amountUSD = Math.round(parseFloat(data.amount) / CURRENCIES[currentCurrency].rate);
+      const paypalUrl = `https://www.paypal.com/donate/?business=musicabcdmm%40gmail.com&amount=${amountUSD}&currency_code=USD&item_name=${encodeURIComponent(data.campaign)}`;
+      window.open(paypalUrl, '_blank');
+      logDonation(data);
+      const confirmMsg = `تم بدء الدفع عبر PayPal:\n\n` + buildWhatsAppMessage(data);
+      setTimeout(()=>window.open(`https://wa.me/972595652477?text=${encodeURIComponent(confirmMsg)}`, '_blank'), 500);
+      showToast('تم فتح PayPal وواتساب للتأكيد');
+    }
+
+    /* ========== PayPal SDK ========== */
+    function renderPayPalButtons(){
+      const container = document.getElementById('paypal-button-container');
+      if (!container) return;
+      if (!window.paypal) { container.innerHTML = '<p style="font-size:13px;text-align:center;padding:12px">تعذر تحميل زر PayPal. افتح الصفحة في متصفح كامل مثل Chrome وتأكد من الإنترنت، أو تواصل معنا عبر واتساب.</p>'; return; }
+      container.innerHTML = '';
+
+      window.paypal.Buttons({
+        style:{ layout:'vertical', color:'blue', shape:'pill', label:'paypal', height:44 },
+        createOrder: (data, actions) => {
+          const f = getFormData();
+          if (!validateForm(f)) return Promise.reject(new Error('invalid form'));
+          const amountUSD = (parseFloat(f.amount) / CURRENCIES[currentCurrency].rate).toFixed(2);
+          return actions.order.create({
+            purchase_units: [{
+              description: `${selectedCampaign} - ${selectedType}`.slice(0, 127),
+              amount: { value: amountUSD, currency_code: 'USD' }
+            }]
+          });
+        },
+        onApprove: (data, actions) => actions.order.capture().then(details => {
+          const formData = getFormData();
+          saveDonorData(formData);
+          logDonation({ ...formData, payment:'PayPal', txId: details.id });
+          generateReceipt(formData, details.id);
+          const msg = `✅ تم الدفع بنجاح عبر PayPal!\nرقم العملية: ${details.id}\n\n` + buildWhatsAppMessage(formData);
+          window.open(`https://wa.me/972595652477?text=${encodeURIComponent(msg)}`, '_blank');
+          showToast('تم الدفع بنجاح! شكراً لك');
+          closeDonationModal();
+          renderCampaigns(currentFilter, '');
+        }),
+        onError: err => { console.error(err); showToast('حدث خطأ في PayPal'); }
+      }).render('#paypal-button-container').catch(err => { console.error('PayPal render failed', err); document.getElementById('paypal-button-container').innerHTML = '<p style="font-size:13px;text-align:center;padding:12px">تعذر عرض زر PayPal. أعد تحميل الصفحة، أو تواصل معنا عبر واتساب.</p>'; });
+    }
+
+    /* ========== إيصال PDF ========== */
+    function generateReceipt(data, txId){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a5' });
+      doc.setFillColor(0,122,255);
+      doc.rect(0,0,150,25,'F');
+      doc.setTextColor(255,255,255);
+      doc.setFontSize(16);
+      doc.text('Let Goodness', 75, 15, { align:'center' });
+
+      doc.setTextColor(30,30,30);
+      doc.setFontSize(13);
+      doc.text('Donation Receipt', 75, 40, { align:'center' });
+      doc.setFontSize(10);
+
+      let y = 55;
+      const rows = [
+        ['Campaign', data.campaign],
+        ['Type', data.type],
+        ['Donor', data.name],
+        ['Phone', data.phone],
+        ['Email', data.email || '-'],
+        ['Beneficiaries', data.beneficiaries || '-'],
+        ['Amount', `${data.amount} ${currentCurrency}`],
+        ['Monthly', data.monthly ? 'Yes' : 'No'],
+        ['Date', new Date().toLocaleString('en-GB')],
+        ['Txn ID', txId || 'N/A']
+      ];
+      rows.forEach(([k,v]) => {
+        doc.setFontSize(9);
+        doc.setTextColor(120,120,120);
+        doc.text(k+':', 15, y);
+        doc.setTextColor(30,30,30);
+        doc.setFontSize(10);
+        doc.text(/^[\x20-\x7E]*$/.test(String(v)) ? String(v) : '-', 50, y);
+        y += 9;
+      });
+
+      doc.setFontSize(8);
+      doc.setTextColor(150,150,150);
+      doc.text('Thank you for your generosity — Let Goodness © 2026', 75, 140, { align:'center' });
+
+      doc.save(`receipt-${txId || Date.now()}.pdf`);
+      showToast('تم تنزيل الإيصال');
+    }
+
+    /* ========== نسخ ========== */
+    function copyDonationSummary(){
+      const data = getFormData();
+      if (!validateForm(data)) return;
+      copyText(buildWhatsAppMessage(data), 'تم نسخ ملخص التبرع!');
+    }
+    let toastTimer;
+    function copyText(text, msg){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg || 'تم النسخ!'); }
+      catch(e){ showToast('تعذّر النسخ'); }
+      document.body.removeChild(ta);
+    }
+    function showToast(msg){
+      const t = document.getElementById('iosToast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>t.classList.add('opacity-0'), 2400);
+    }
+
+    /* ========== QR Code ========== */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.QRCode){
+        new QRCode(document.getElementById('qrContainer'), {
+          text: location.href,
+          width: 120, height: 120, colorDark:'#000', colorLight:'#fff'
+        });
+      }
+    });
+
+    /* ========== تسجيل محلي + شارات ========== */
+    function logDonation(data){ return;
+      try{
+        const list = JSON.parse(localStorage.getItem('lg_donations') || '[]');
+        list.unshift({ ...data, date: new Date().toISOString() });
+        localStorage.setItem('lg_donations', JSON.stringify(list.slice(0, 50)));
+        const total = list.length;
+        if (total >= 10) showToast('🏅 أنت متبرع ذهبي!');
+        else if (total >= 5) showToast('🥈 أنت متبرع فضي!');
+      } catch(e){}
+    }
+
+    /* ========== تذكير بعد 30 يوم ========== */
+    (function(){
+      return; const last = localStorage.getItem('lg_last_donation');
+      if (last){
+        const days = (Date.now() - new Date(last)) / (1000*60*60*24);
+        if (days >= 30){
+          setTimeout(()=>{
+            if (confirm('مرّ شهر على آخر تبرع لك 💙 هل تود التبرع مجدداً؟')){
+              openDonationModal('تبرع عام - Let Goodness');
+            }
+          }, 4000);
+        }
+      }
+    })();
+
+    /* ========== التهيئة ========== */
+    window.addEventListener('load', () => {
+      renderCampaigns();
+      renderPayPalButtons();
+    });
+  </script>
+</body>
+</html>
